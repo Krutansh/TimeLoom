@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Capsule | TimeLoom</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        ⏳ TimeLoom
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+        <a href="create.html" class="active">Create</a>
+        <a href="locker.html">Locker</a>
+        <a href="public.html">Public</a>
+        <a href="about.html">About</a>
+
+    </nav>
+
+</header>
+
+
+<main class="page-shell">
+
+<section class="page-title">
+    <span class="eyebrow">Preserve a moment</span>
+    <h1>Create Time Capsule</h1>
+    <p>Choose what you want to save, lock it with a date, and let TimeLoom keep it ready for later.</p>
+</section>
+
+<div class="container form-container">
+
+<form id="capsuleForm">
+
+<h2>Capsule Details</h2>
+
+<label>Title</label>
+
+<input
+type="text"
+id="title"
+placeholder="Enter capsule title"
+required
+>
+
+
+<label>Unlock Date</label>
+
+<input
+type="date"
+id="unlockDate"
+required
+>
+
+
+<label>Content Type</label>
+
+<select id="contentType">
+
+<option value="message">Message</option>
+
+<option value="file">File</option>
+
+<option value="audio">Audio</option>
+
+</select>
+
+
+<div id="messageSection">
+
+<label>Message</label>
+
+<textarea
+id="message"
+rows="8"
+placeholder="Write your message..."
+></textarea>
+
+</div>
+
+
+<div
+id="fileSection"
+style="display:none;"
+>
+
+<label>Select File</label>
+
+<input
+type="file"
+id="fileInput"
+>
+
+</div>
+
+
+<div
+id="audioSection"
+style="display:none;"
+>
+
+<label>Audio Recorder</label>
+
+<button
+type="button"
+id="recordBtn"
+>
+
+Start Recording
+
+</button>
+
+<p id="recordStatus">
+
+Not Recording
+
+</p>
+
+</div>
+
+
+<label class="check-row">
+
+<input
+type="checkbox"
+id="publicCapsule"
+>
+
+Make Public
+
+</label>
+
+
+<hr>
+
+
+<label class="check-row">
+
+<input
+type="checkbox"
+id="usePassword"
+>
+
+Protect with Password
+
+</label>
+
+
+<div
+id="passwordFields"
+style="display:none;"
+>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+>
+
+<label>Password Hint</label>
+
+<input
+type="text"
+id="hint"
+placeholder="Optional hint"
+>
+
+</div>
+
+
+<div class="form-actions">
+
+<button type="submit">
+
+Save Capsule
+
+</button>
+
+<button
+type="reset"
+id="resetBtn"
+>
+
+Reset
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</main>
+
+
+<footer>
+
+© 2026 TimeLoom
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+const contentType=document.getElementById("contentType");
+
+const messageSection=document.getElementById("messageSection");
+
+const fileSection=document.getElementById("fileSection");
+
+const audioSection=document.getElementById("audioSection");
+
+contentType.addEventListener("change",()=>{
+
+messageSection.style.display="none";
+
+fileSection.style.display="none";
+
+audioSection.style.display="none";
+
+if(contentType.value==="message")
+messageSection.style.display="block";
+
+if(contentType.value==="file")
+fileSection.style.display="block";
+
+if(contentType.value==="audio")
+audioSection.style.display="block";
+
+});
+
+const usePassword=document.getElementById("usePassword");
+
+const passwordFields=document.getElementById("passwordFields");
+
+usePassword.addEventListener("change",()=>{
+
+passwordFields.style.display=
+
+usePassword.checked
+
+?
+
+"block"
+
+:
+
+"none";
+
+});
+
+</script>
+
+</body>
+
+</html>

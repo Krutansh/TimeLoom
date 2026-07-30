@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Public Capsules | TimeLoom</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+⏳ TimeLoom
+
+</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="create.html">Create</a>
+<a href="locker.html">Locker</a>
+<a href="public.html" class="active">Public</a>
+<a href="about.html">About</a>
+
+</nav>
+
+</header>
+
+<main class="page-shell">
+
+<section class="page-title">
+<span class="eyebrow">Shared memories</span>
+<h1>Public Time Capsules</h1>
+
+<p>
+These capsules have been marked as public and are available
+after their unlock date.
+</p>
+</section>
+
+<div class="container">
+
+<input
+type="text"
+id="publicSearch"
+placeholder="Search public capsules..."
+>
+
+<div id="publicCapsuleList">
+
+<p>No public capsules available.</p>
+
+</div>
+
+</main>
+
+</div>
+
+<footer>
+
+© 2026 TimeLoom
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+const publicSearch=document.getElementById("publicSearch");
+
+publicSearch.addEventListener("keyup",()=>{
+
+renderPublicCapsules(publicSearch.value);
+
+});
+
+window.onload=()=>{
+
+renderPublicCapsules();
+
+};
+
+</script>
+
+</body>
+
+</html>
